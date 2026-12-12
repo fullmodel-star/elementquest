@@ -15,7 +15,9 @@ const check=(ok,label)=>{if(!ok)throw Error(label);console.log('PASS '+label);co
 try{
  browser=await puppeteer.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--no-sandbox']});
  const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.setViewport({width:1280,height:960});await page.goto(url,{waitUntil:'networkidle0'});await page.click('[data-tab="adventure"]');
+ // 2026-12-12：開場畫面每次開啟都出現（約 1.5 秒），開場期間的點擊會被當成「跳過」吞掉 → 每次載入／重整後先等開場收掉再操作
+ const noSplash=()=>page.waitForFunction(()=>!document.getElementById('rl-splash'),{timeout:8000});
+ await page.setViewport({width:1280,height:960});await page.goto(url,{waitUntil:'networkidle0'});await noSplash();await page.click('[data-tab="adventure"]');
  const click=async id=>page.click(`[data-adv="${id}"]`);
  const text=()=>page.$eval('#adventureRoot',n=>n.innerText);
  const cp=i=>page.evaluate(i=>i===0?state.adventure:state.adventure.chapters[ADVENTURE_CONTENT.chapters[i].id],i);
@@ -72,7 +74,7 @@ try{
    while(!(await cp(i)).repaired&&steps++<5){
      await answer();
      if(!(await cp(i)).repaired){
-       if(i===1&&steps===1){await page.reload({waitUntil:'networkidle0'});await page.click('[data-tab="adventure"]');await click('forge');check((await text()).includes('判讀 2/2'),'partial mission resumes after reload');}
+       if(i===1&&steps===1){await page.reload({waitUntil:'networkidle0'});await noSplash();await page.click('[data-tab="adventure"]');await click('forge');check((await text()).includes('判讀 2/2'),'partial mission resumes after reload');}
        else await click('mission-next');
      }
    }
@@ -98,7 +100,7 @@ try{
  check((await text()).includes('九國全遠征認證達成'),'all nine chapters and nine badges produce the ending');
  check(await page.evaluate(()=>state.crystals===81),'exactly nine first-clear reward sets (81 crystals)');
  const before=await page.evaluate(()=>JSON.stringify(state.adventure));
- await page.reload({waitUntil:'networkidle0'});await page.click('[data-tab="adventure"]');
+ await page.reload({waitUntil:'networkidle0'});await noSplash();await page.click('[data-tab="adventure"]');
  check(await page.evaluate(()=>JSON.stringify(state.adventure))===before,'entire campaign and selected chapter survive reload');
  await page.setViewport({width:390,height:844});await page.screenshot({path:path.join(ROOT,'_audit/adventure/campaign-mobile.png'),fullPage:true});
  check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobile campaign has no page overflow');
@@ -115,7 +117,7 @@ try{
  await old.reload({waitUntil:'networkidle0'});await old.click('[data-tab="adventure"]');
  check(await old.evaluate(()=>state.crystals===9&&state.adventure.boss&&state.adventure.expedition&&!state.adventure.chapters.flame.boss),'original chapter-one save retains flags and crystals');
  check(await old.$eval('[data-adv="chapter:1"]',b=>!b.disabled),'old completed chapter unlocks chapter two automatically');await ctx.close();
- await page.evaluate(async()=>{await navigator.serviceWorker.ready;});await page.setOfflineMode(true);await page.reload({waitUntil:'networkidle0'});await page.click('[data-tab="adventure"]');
+ await page.evaluate(async()=>{await navigator.serviceWorker.ready;});await page.setOfflineMode(true);await page.reload({waitUntil:'networkidle0'});await noSplash();await page.click('[data-tab="adventure"]');
  const loaded=await page.evaluate(async names=>Promise.all(names.map(n=>new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(true);img.onerror=()=>resolve(false);img.src=`assets/adventure/${n}.svg`;}))),coverage.assets);
  check(loaded.length>50&&loaded.every(Boolean),`all ${loaded.length} referenced campaign SVGs load offline`);
  await click('chapter:8');check((await text()).includes('九國全遠征認證達成'),'final chapter remains playable offline');
