@@ -120,6 +120,13 @@ try{
  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});await page.setOfflineMode(true);await page.reload({waitUntil:'networkidle0'});await noSplash();await page.click('[data-tab="adventure"]');
  const loaded=await page.evaluate(async names=>Promise.all(names.map(n=>new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(true);img.onerror=()=>resolve(false);img.src=`assets/adventure/${n}.svg`;}))),coverage.assets);
  check(loaded.length>50&&loaded.every(Boolean),`all ${loaded.length} referenced campaign SVGs load offline`);
+ const painted=await page.evaluate(async()=>{
+   const names=['academy','iron','neodymium','boron','spirit-na','spirit-mg','spirit-o','guardian','boss-flame','boss-stone','workshop','scene-flame','scene-stone'];
+   return Promise.all(names.map(async name=>{
+     const im=new Image();im.src='assets/adventure/art-a/'+name+'.webp';await im.decode();return im.naturalWidth>0;
+   }));
+ });
+ check(painted.length===13&&painted.every(Boolean),'all 13 painted assets decode offline');
  await click('chapter:8');check((await text()).includes('九國全遠征認證達成'),'final chapter remains playable offline');
  check(errors.length===0,'no browser errors: '+errors.join('; '));console.log(`Campaign: ${count} checks passed`);
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}

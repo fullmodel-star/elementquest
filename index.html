@@ -66,9 +66,6 @@
   .eq-xpl{grid-area:xpl;margin:6px 0 14px;font-family:var(--round);font-size:.875rem;color:rgba(255,255,255,.88);}
   .eq-xpl b{color:var(--gold);font-weight:400;}
   .eq-hero #btnStartTop{grid-area:btn;justify-self:start;}
-  .eq-hero-art{grid-area:art;position:relative;align-self:end;margin-bottom:4px;}
-  .eq-hero-art .eq-castle{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45));}
-  .eq-hero-art .eq-gem{position:absolute;left:0;bottom:0;width:34%;height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));}
   button.action.eq-go{display:inline-flex;align-items:center;gap:8px;font-size:1.2rem;padding:11px 20px 11px 14px;min-height:52px;border-radius:16px;}
   button.action.eq-go img{width:28px;height:28px;}
   #app:not(.eq-home) .eq-hero{display:none;}
@@ -568,16 +565,16 @@ window.RL_SPLASH = {"app":"703","variant":"D","name":"元素勇者","bg":"#120E2
   <div class="eq-top">
     <div class="eq-hero" id="eqHero">
       <div class="eq-kicker" id="eqKicker">9 個王國・56 個元素等你收服</div>
-      <h2>勇者，<br>今天征服哪個王國？</h2>
-      <p>週期表分成 9 個王國：背熟元素就收服，再去合成、闖王國試煉。</p>
+      <h2>元素勇者<br>九國冒險</h2>
+      <p>收服元素夥伴，合成配方，挑戰王國。</p>
       <div class="eq-xp" role="progressbar" aria-label="王國破關進度" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"><i id="eqXpBar"></i></div>
       <div class="eq-xpl">已破關 <b id="statZone">0</b> / <span id="statZoneTotal">0</span> 王國</div>
       <button class="action primary eq-go" id="btnStartTop" aria-label="開始冒險：選擇王國"><img src="vendor/fluent-3d/swords.webp" alt="" width="28" height="28"><span class="lbl">開始冒險</span></button>
-      <div class="eq-hero-art" aria-hidden="true"><img class="eq-castle" src="vendor/fluent-3d/castle.webp" alt="" width="256" height="256"><img class="eq-gem" src="vendor/fluent-3d/gem.webp" alt="" width="128" height="128"></div>
+      <div class="eq-glints" aria-hidden="true"><i></i><i></i><i></i></div>
     </div>
 
     <nav class="tabs" aria-label="功能入口">
-      <button data-tab="adventure"><img src="assets/adventure/hero.svg" alt="" width="46" height="46"><span class="lbl">元素冒險</span><small class="eq-sub">九國遠征・全九章</small></button>
+      <button data-tab="adventure"><img src="assets/adventure/art-a/iron.webp" alt="" width="46" height="46"><span class="lbl">元素冒險</span><small class="eq-sub">九國遠征・全九章</small></button>
       <button data-tab="overview" class="active"><img src="vendor/fluent-3d/compass.webp" alt="" width="46" height="46"><span class="lbl">全貌總覽</span><small class="eq-sub" id="eqSubOverview">118 個元素</small></button>
       <button data-tab="map"><img src="vendor/fluent-3d/map.webp" alt="" width="46" height="46"><span class="lbl">地圖</span><small class="eq-sub" id="eqSubMap">9 個王國</small></button>
       <button data-tab="lab"><img src="vendor/fluent-3d/microscope.webp" alt="" width="46" height="46"><span class="lbl">研究室</span><small class="eq-sub">偵探・配平</small></button>

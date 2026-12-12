@@ -17,7 +17,7 @@ try{
  const page=await browser.newPage();await page.setViewport({width:1280,height:900});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(url,{waitUntil:'networkidle0'});
- await page.click('[data-tab="adventure"]');
+ await page.waitForFunction(()=>!document.getElementById('rl-splash'));await page.click('[data-tab="adventure"]');
  const click=async id=>{await page.click(`[data-adv="${id}"]`);};
  const text=()=>page.$eval('#adventureRoot',n=>n.innerText);
  const answer=async(correct=true)=>{
@@ -37,7 +37,8 @@ try{
  };
  check(await page.$eval('[data-adv="patrol"]',e=>e.disabled),'new player cannot skip training');
  for(let i=0;i<3;i++){
-   await click(`learn:${i}`);await click('lesson-start');await answer();await click('lesson-next');await click('lesson-start');await answer();await click('map');
+   check(await page.$eval('[data-adv="guide"]',b=>b.offsetWidth>0&&!b.disabled),'guide visible for companion '+i);
+   await click('guide');await click('lesson-start');await answer();await click('lesson-next');await click('lesson-start');await answer();await click('map');
  }
  check(await page.evaluate(()=>['Fe','Nd','B'].every(s=>state.inventory[s]&&state.mastery[s]===2)),'three companions recruited and mastery shared');
  await mkdir(path.join(ROOT,'_audit/adventure'),{recursive:true});
@@ -67,11 +68,15 @@ try{
  check(await page.evaluate(()=>state.crystals)===crystals,'boss replay does not duplicate first-clear reward');await click('map');
  await click('expedition');for(let n=0;n<5;n++){await click('action:attack');await answer();await click('continue');}
  check(await page.evaluate(()=>state.adventure.expedition),'five-question expedition grants badge');await click('map');
- await page.reload({waitUntil:'networkidle0'});await page.click('[data-tab="adventure"]');
+ await page.reload({waitUntil:'networkidle0'});await page.waitForFunction(()=>!document.getElementById('rl-splash'));await page.click('[data-tab="adventure"]');
  check(await page.evaluate(()=>state.adventure.boss&&state.adventure.expedition&&state.crafted['釹鐵硼磁鐵']),'chapter and collection survive reload');
  await page.setViewport({width:390,height:844});await page.screenshot({path:path.join(ROOT,'_audit/adventure/mobile.png'),fullPage:true});
  check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobile map has no horizontal overflow');
  await click('boss');check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobile battle has no horizontal overflow');
+ check(await page.evaluate(()=>['member:1','action:attack','action:guard'].every(id=>{
+   const r=document.querySelector('[data-adv="'+id+'"]').getBoundingClientRect();
+   return r.top>=0&&r.height>=44&&r.bottom<=innerHeight;
+ })),'mobile teammate selection, attack and guard visible without scrolling');
  await page.screenshot({path:path.join(ROOT,'_audit/adventure/mobile-battle.png'),fullPage:true});
  await click('retreat');
  const beforeDefeat=await page.evaluate(()=>state.crystals);
@@ -79,7 +84,7 @@ try{
  for(let n=0;n<7 && !(await text()).includes('回營地整備');n++){await click('action:attack');await answer(false);await click('continue');}
  check((await text()).includes('回營地整備')&&await page.evaluate(()=>state.crystals)===beforeDefeat,'defeat returns to camp without granting rewards');
  await click('map');await click('boss');await click('action:guard');
- await page.click('[data-tab="overview"]');await page.click('[data-tab="adventure"]');
+ await page.click('[data-tab="overview"]');await page.waitForFunction(()=>!document.getElementById('rl-splash'));await page.click('[data-tab="adventure"]');
  check(!!await page.$('.adv-question'),'switching tabs preserves the active question');await click('retreat');
  const legacy=await page.evaluate(()=>{
    state.crystals=3;enterZone('nonmetal');startBattle('nonmetal','normal');
@@ -89,9 +94,9 @@ try{
  });
  await page.waitForFunction(hp=>battle.enemyHp<hp,{},legacy.hp);
  check(await page.evaluate(sym=>state.mastery[sym]===0,legacy.sym),'legacy trial hint allows damage without granting mastery');
- await page.click('[data-tab="adventure"]');
+ await page.waitForFunction(()=>!document.getElementById('rl-splash'));await page.click('[data-tab="adventure"]');
  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
- await page.setOfflineMode(true);await page.reload({waitUntil:'networkidle0'});await page.click('[data-tab="adventure"]');
+ await page.setOfflineMode(true);await page.reload({waitUntil:'networkidle0'});await page.waitForFunction(()=>!document.getElementById('rl-splash'));await page.click('[data-tab="adventure"]');
  check(await page.$eval('#adventureRoot',e=>e.innerText.includes('磁力工坊')),'adventure loads offline');
  check(await page.evaluate(()=>[...document.querySelectorAll('#adventureRoot img')].every(i=>i.complete&&i.naturalWidth>0)),'SVG assets load offline');
  check(errors.length===0,'no browser runtime errors: '+errors.join('; '));

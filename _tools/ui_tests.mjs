@@ -241,11 +241,14 @@ try {
   const hero = await c.eval(`(()=>{const h=document.querySelector('.eq-hero'); if(!h) return null; const r=h.getBoundingClientRect(); const b=document.getElementById('btnStartTop');
     return {top:Math.round(r.top), bottom:Math.round(r.bottom), title:(h.querySelector('h2')||{}).textContent, btnIn:!!b && h.contains(b), btn:b&&b.textContent.trim(),
       primaries:[...document.querySelectorAll('button')].filter(x=>{const rr=x.getBoundingClientRect(); return x.offsetParent && rr.top<844 && getComputedStyle(x).backgroundColor===getComputedStyle(b).backgroundColor}).length}})()`);
-  ok('12.1 首屏主視覺：大標「勇者，今天征服哪個王國？」、主鈕在卡內、第一屏只有一顆金色主鈕', !!hero && /勇者.*今天征服哪個王國/.test(hero.title.replace(/\s/g, '')) && hero.btnIn && hero.top < 260 && hero.primaries === 1, hero);
-  const art = await c.eval(`(()=>{const h=document.querySelector('.eq-hero'); if(!h) return null; const arts=[...h.querySelectorAll('.eq-hero-art img')].map(i=>i.getBoundingClientRect());
-    const txt=[...h.querySelectorAll('h2,p,.eq-xp,.eq-xpl,#btnStartTop,.eq-kicker')].map(e=>e.getBoundingClientRect());
-    const hit=(a,b)=>a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1; let n=0; arts.forEach(a=>txt.forEach(t=>{if(hit(a,t))n++})); return {arts:arts.length, txt:txt.length, overlap:n}})()`);
-  ok('12.2 主視覺插圖不壓字（插圖 × 文字區塊重疊 0）', !!art && art.arts >= 1 && art.txt >= 4 && art.overlap === 0, art);
+  ok('12.1 首屏主視覺：大標「元素勇者 九國冒險」、主鈕在卡內、第一屏只有一顆金色主鈕', !!hero && /元素勇者.*九國冒險/.test(hero.title.replace(/\s/g, '')) && hero.btnIn && hero.top < 260 && hero.primaries === 1, hero);
+  const art = await c.eval(`(async()=>{const h=document.querySelector('#eqHero');if(!h)return null;
+    const im=new Image(); im.src='assets/adventure/art-a/academy.webp'; await im.decode();
+    const r=h.getBoundingClientRect(),copy=[...h.querySelectorAll('h2,p,.eq-xp,.eq-xpl,#btnStartTop')];
+    return {decoded:im.naturalWidth>=1000,painted:getComputedStyle(h).backgroundImage.includes('academy.webp'),
+      n:copy.length,clear:copy.every(e=>e.getBoundingClientRect().right<=r.left+r.width*.65)};
+  })()`);
+  ok('12.2 浮空學院主視覺可載入，標題和按鈕保留右側塔樓空間', !!art && art.decoded && art.painted && art.n===5 && art.clear, art);
   await c.eval(`document.fonts.ready`);
   const font = await c.until(`[...document.fonts].some(f=>f.family.replace(/"/g,'')==='EQRound' && f.status==='loaded')`, 6000);
   const fam = await c.eval(`[ '.eq-hero h2', 'nav.tabs button', '#btnStartTop' ].map(s=>{const e=document.querySelector(s); return e?getComputedStyle(e).fontFamily:''})`);
@@ -258,10 +261,10 @@ try {
     const els=[...document.querySelectorAll(sel)]; const bad=els.map(e=>e.textContent||'').filter(t=>/\\p{Extended_Pictographic}/u.test(t));
     return {n:els.length, bad:bad.slice(0,5)}})()`);
   ok('12.5 入口圖格、主視覺、狀態列、模式切換與分頁內按鈕（' + emo.n + ' 個）文字沒有 emoji（圖改用 3D 圖檔）', emo.n >= 20 && emo.bad.length === 0, emo);
-  const tiles = await c.eval(`[...document.querySelectorAll('nav.tabs button')].map(b=>({t:b.dataset.tab, img:!!b.querySelector(b.dataset.tab==='adventure' ? 'img[src="assets/adventure/hero.svg"]' : 'img[src*="fluent-3d"]'), op:+getComputedStyle(b).opacity, lock:b.classList.contains('locked'),
+  const tiles = await c.eval(`[...document.querySelectorAll('nav.tabs button')].map(b=>({t:b.dataset.tab, img:!!b.querySelector(b.dataset.tab==='adventure' ? 'img[src="assets/adventure/art-a/iron.webp"]' : 'img[src*="fluent-3d"]'), op:+getComputedStyle(b).opacity, lock:b.classList.contains('locked'),
     badge:b.classList.contains('locked') ? getComputedStyle(b,'::after').backgroundImage : '', cond:(b.querySelector('.eq-cond')||{}).offsetParent ? b.querySelector('.eq-cond').textContent : ''}))`);
   const lockedT = tiles.filter((t) => t.lock);
-  ok('12.6 七個入口有各自圖像（冒險使用原創 SVG）；鎖住的 ' + lockedT.length + ' 個不灰掉（不透明度 1）、右上有鎖頭、寫出解鎖條件',
+  ok('12.6 七個入口有各自圖像（冒險使用鐵衛立繪）；鎖住的 ' + lockedT.length + ' 個不灰掉（不透明度 1）、右上有鎖頭、寫出解鎖條件',
     tiles.length === 7 && tiles.every((t) => t.img && t.op === 1) && lockedT.length === 3 && lockedT.every((t) => /locked/.test(t.badge) && /選.*王國/.test(t.cond)), tiles);
   const kg = await c.eval(`(()=>{const k=[...document.querySelectorAll('#homeZones .zone-card')]; return {n:k.length, img:k.filter(e=>e.querySelector('img[src*="fluent-3d"]')).length, chips:k.map(e=>e.querySelectorAll('.eq-el i').length),
     boss:(k.find(e=>e.textContent.includes('禁忌放射王座'))||{}).className, op:k.map(e=>+getComputedStyle(e).opacity)}})()`);
