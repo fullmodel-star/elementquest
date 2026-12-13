@@ -1,6 +1,7 @@
 {
  "name": "元素勇者：週期表大冒險",
  "short_name": "元素勇者",
+ "description": "國中元素週期表 RPG 學習遊戲：九國遠征帶元素夥伴組隊打關主，答錯的題目隔幾天再復仇；還有每日營地、百層試煉塔和 47 種合成配方。",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
