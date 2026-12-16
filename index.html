@@ -815,7 +815,7 @@ const FULL_ELEMENTS = [
  {sym:"Rb",zh:"銣",cat:"鹼金屬"},{sym:"Sr",zh:"鍶",cat:"鹼土金屬"},{sym:"Y",zh:"釔",cat:"過渡金屬"},{sym:"Zr",zh:"鋯",cat:"過渡金屬"},{sym:"Nb",zh:"鈮",cat:"過渡金屬"},{sym:"Mo",zh:"鉬",cat:"過渡金屬"},{sym:"Tc",zh:"鎝",cat:"過渡金屬"},{sym:"Ru",zh:"釕",cat:"過渡金屬"},{sym:"Rh",zh:"銠",cat:"過渡金屬"},{sym:"Pd",zh:"鈀",cat:"過渡金屬"},{sym:"Ag",zh:"銀",cat:"過渡金屬"},{sym:"Cd",zh:"鎘",cat:"過渡金屬"},{sym:"In",zh:"銦",cat:"金屬"},{sym:"Sn",zh:"錫",cat:"金屬"},{sym:"Sb",zh:"銻",cat:"類金屬"},{sym:"Te",zh:"碲",cat:"類金屬"},{sym:"I",zh:"碘",cat:"鹵素"},{sym:"Xe",zh:"氙",cat:"鈍氣"},
  {sym:"Cs",zh:"銫",cat:"鹼金屬"},{sym:"Ba",zh:"鋇",cat:"鹼土金屬"},{sym:"Hf",zh:"鉿",cat:"過渡金屬"},{sym:"Ta",zh:"鉭",cat:"過渡金屬"},{sym:"W",zh:"鎢",cat:"過渡金屬"},{sym:"Re",zh:"錸",cat:"過渡金屬"},{sym:"Os",zh:"鋨",cat:"過渡金屬"},{sym:"Ir",zh:"銥",cat:"過渡金屬"},{sym:"Pt",zh:"鉑",cat:"過渡金屬"},{sym:"Au",zh:"金",cat:"過渡金屬"},{sym:"Hg",zh:"汞",cat:"過渡金屬"},{sym:"Tl",zh:"鉈",cat:"金屬"},{sym:"Pb",zh:"鉛",cat:"金屬"},{sym:"Bi",zh:"鉍",cat:"金屬"},{sym:"Po",zh:"釙",cat:"類金屬"},{sym:"At",zh:"砈",cat:"鹵素"},{sym:"Rn",zh:"氡",cat:"鈍氣"},
  {sym:"Fr",zh:"鍅",cat:"鹼金屬"},{sym:"Ra",zh:"鐳",cat:"鹼土金屬"},
- {sym:"Rf",zh:"Rf",cat:"人工合成"},{sym:"Db",zh:"Db",cat:"人工合成"},{sym:"Sg",zh:"Sg",cat:"人工合成"},{sym:"Bh",zh:"Bh",cat:"人工合成"},{sym:"Hs",zh:"Hs",cat:"人工合成"},{sym:"Mt",zh:"Mt",cat:"人工合成"},{sym:"Ds",zh:"Ds",cat:"人工合成"},{sym:"Rg",zh:"Rg",cat:"人工合成"},{sym:"Cn",zh:"Cn",cat:"人工合成"},{sym:"Nh",zh:"Nh",cat:"人工合成"},{sym:"Fl",zh:"Fl",cat:"人工合成"},{sym:"Mc",zh:"Mc",cat:"人工合成"},{sym:"Lv",zh:"Lv",cat:"人工合成"},{sym:"Ts",zh:"Ts",cat:"人工合成"},{sym:"Og",zh:"Og",cat:"人工合成"},
+ {sym:"Rf",zh:"鑪",cat:"人工合成"},{sym:"Db",zh:"𨧀",cat:"人工合成"},{sym:"Sg",zh:"𨭎",cat:"人工合成"},{sym:"Bh",zh:"𨨏",cat:"人工合成"},{sym:"Hs",zh:"𨭆",cat:"人工合成"},{sym:"Mt",zh:"䥑",cat:"人工合成"},{sym:"Ds",zh:"鐽",cat:"人工合成"},{sym:"Rg",zh:"錀",cat:"人工合成"},{sym:"Cn",zh:"鎶",cat:"人工合成"},{sym:"Nh",zh:"鉨",cat:"人工合成"},{sym:"Fl",zh:"鈇",cat:"人工合成"},{sym:"Mc",zh:"鏌",cat:"人工合成"},{sym:"Lv",zh:"鉝",cat:"人工合成"},{sym:"Ts",zh:"鿬",cat:"人工合成"},{sym:"Og",zh:"鿫",cat:"人工合成"},
  {sym:"La",zh:"鑭",cat:"鑭系"},{sym:"Ce",zh:"鈰",cat:"鑭系"},{sym:"Pr",zh:"鐠",cat:"鑭系"},{sym:"Nd",zh:"釹",cat:"鑭系"},{sym:"Pm",zh:"鉕",cat:"鑭系"},{sym:"Sm",zh:"釤",cat:"鑭系"},{sym:"Eu",zh:"銪",cat:"鑭系"},{sym:"Gd",zh:"釓",cat:"鑭系"},{sym:"Tb",zh:"鋱",cat:"鑭系"},{sym:"Dy",zh:"鏑",cat:"鑭系"},{sym:"Ho",zh:"鈥",cat:"鑭系"},{sym:"Er",zh:"鉺",cat:"鑭系"},{sym:"Tm",zh:"銩",cat:"鑭系"},{sym:"Yb",zh:"鐿",cat:"鑭系"},{sym:"Lu",zh:"鎦",cat:"鑭系"},
  {sym:"Ac",zh:"錒",cat:"錒系"},{sym:"Th",zh:"釷",cat:"錒系"},{sym:"Pa",zh:"鏷",cat:"錒系"},{sym:"U",zh:"鈾",cat:"放射性金屬"},{sym:"Np",zh:"錼",cat:"錒系"},{sym:"Pu",zh:"鈽",cat:"錒系"},{sym:"Am",zh:"鋂",cat:"錒系"},{sym:"Cm",zh:"鋦",cat:"錒系"},{sym:"Bk",zh:"鉳",cat:"錒系"},{sym:"Cf",zh:"鉲",cat:"錒系"},{sym:"Es",zh:"鑀",cat:"錒系"},{sym:"Fm",zh:"鐨",cat:"錒系"},{sym:"Md",zh:"鍆",cat:"錒系"},{sym:"No",zh:"鍩",cat:"錒系"},{sym:"Lr",zh:"鐒",cat:"錒系"}
 ];
@@ -1119,6 +1119,8 @@ function normalizeState(raw){
     errorType[sym] = { symbol: toNonNegInt(et.symbol), category: toNonNegInt(et.category), equation: toNonNegInt(et.equation) };
   });
   out.errorType = errorType;
+  /* 收服與庫存必須一致：2026-12-16 以前，冒險只打開夥伴介紹就記成收服、卻沒進庫存，合成台會少元素。舊存檔在這裡補齊，收服數不倒扣 */
+  ELEMENTS.forEach(e=>{ if(out.known[e.sym]) out.inventory[e.sym] = true; });
   return out;
 }
 function loadState(){
@@ -1254,7 +1256,7 @@ function renderOvLegend(){
   const dot = (bg, dashed) => `<i class="ov-dot" style="background:${bg};${dashed?"border:1px dashed var(--steel);":""}"></i>`;
   if(ovMode==="radical"){
     const count = g => FULL_ELEMENTS.filter(e=>radicalGroup(e.zh)===g).length;
-    legend.innerHTML = ["metal","gas","stone","water","none"].map(g=>`<span>${dot(RADICAL_INFO[g].color, g==="none")}${RADICAL_INFO[g].label}：${RADICAL_INFO[g].desc}（${count(g)}）</span>`).join("");
+    legend.innerHTML = ["metal","gas","stone","water"].map(g=>`<span>${dot(RADICAL_INFO[g].color, g==="none")}${RADICAL_INFO[g].label}：${RADICAL_INFO[g].desc}（${count(g)}）</span>`).join("");
     return;
   }
   if(ovMode==="temp"){
@@ -1737,7 +1739,7 @@ document.getElementById("btnCraft").addEventListener("click", ()=>{
   }, 2600);
   updateHeaderStats();
 });
-/* P1-3：配方清單分類篩選。46個配方全塞一個長清單不好找，加一排篩選鈕；
+/* P1-3：配方清單分類篩選。47個配方全塞一個長清單不好找，加一排篩選鈕；
    篩選狀態放模組層級變數，重整/換王國不特別保留（跟 craftSlots 一樣是暫時性UI狀態） */
 let recipeFilter = "all";
 function renderRecipeFilters(){
@@ -1916,13 +1918,17 @@ function makeReverseSymbolQuestion(pool){
    不可互為干擾項，避免「程式唯一解、化學多重解」 */
 /* 「上位分類」也不能當干擾項：鋰是鹼金屬，同時也是金屬；氦是鈍氣，同時也是非金屬。
    類金屬與金屬／非金屬的界線各教材不一，彼此也不互當干擾項 */
-function makeCategoryQuestion(pool){
+const CATEGORY_CONFUSABLE = (()=>{
   const M = ["金屬","過渡金屬","放射性金屬"];
-  const CONFUSABLE = {"金屬":["過渡金屬","放射性金屬","類金屬"], "過渡金屬":M, "放射性金屬":M, "鹼金屬":M, "鹼土金屬":M, "鑭系":M,
+  return {"金屬":["過渡金屬","放射性金屬","類金屬"], "過渡金屬":M, "放射性金屬":M, "鹼金屬":M, "鹼土金屬":M, "鑭系":M,
     "鹵素":["非金屬"], "鈍氣":["非金屬"], "類金屬":["金屬","非金屬"], "非金屬":["類金屬"]};
+})();
+/* 反過來問「哪個元素屬於某分類」（試煉塔）時用同一套規則：分類是 cat 的元素，說它屬於 label 是否也說得通 */
+function categoryAlsoFits(cat, label){ return cat===label || (CATEGORY_CONFUSABLE[cat]||[]).includes(label); }
+function makeCategoryQuestion(pool){
   const e = pickWeighted(pool);
   const allCats = Object.keys(CAT_COLOR).filter(c=>c!=="人工合成" && c!=="鑭系" && c!=="錒系");
-  const banned = CONFUSABLE[e.cat] || [];
+  const banned = CATEGORY_CONFUSABLE[e.cat] || [];
   const others = allCats.filter(c=>c!==e.cat && !banned.includes(c));
   const opts = [e.cat];
   const shuffledCats = others.slice().sort(()=>Math.random()-0.5);
@@ -2181,6 +2187,7 @@ function answerBattle(choice, btnEl){
   if(battle.answered) return; // 800ms 回饋期間鎖住，避免連點重複計分
   battle.answered = true;
   const e = battle.current;
+  const asked = battle; // 延遲結算時用來確認還是同一場試煉
   const correct = choice === battle.answer;
   document.querySelectorAll("#battleOpts .opt").forEach(o=>{
     if(o.textContent===battle.answer) o.classList.add("correct");
@@ -2189,6 +2196,13 @@ function answerBattle(choice, btnEl){
   document.getElementById("battleLog").textContent = correct ? `✅ 答對了！${battle.explain}` : `❌ 正解：${battle.explain}`;
   battle.lastNote = correct ? "" : battle.explain;
   setTimeout(()=>{
+    if(battle!==asked){
+      /* 回饋期間已換王國開了新試煉：只記這題的熟練度與錯誤類型，不動新試煉的血量與題目 */
+      if(correct){ if(!asked.hintUsed) state.mastery[e.sym] = Math.min(MASTERY_MAX, (state.mastery[e.sym]||0)+1); }
+      else { state.mastery[e.sym] = Math.max(0, (state.mastery[e.sym]||0)-1); bumpErrorType(e.sym, asked.errType || "symbol"); }
+      saveState();
+      return;
+    }
     if(correct){
       if(!battle.hintUsed) state.mastery[e.sym] = Math.min(MASTERY_MAX, (state.mastery[e.sym]||0)+1);
       battle.enemyHp -= battle.diff.correctDmg;
@@ -2328,6 +2342,8 @@ let ovMode = "category";
 let ovTemp = 25;
 const METAL_CATS = new Set(["鹼金屬","鹼土金屬","過渡金屬","金屬","放射性金屬","鑭系","錒系"]);
 /* CJK 統一漢字是依康熙部首排列的，所以用碼位區段就能判斷部首：气(84)、水(85)、石(112)、金(167) */
+/* 較晚造的字不在康熙部首順序的區段裡，逐字列出 */
+const NEW_RADICAL = {"𨧀":"metal","𨭎":"metal","𨨏":"metal","𨭆":"metal","䥑":"metal","鿬":"stone","鿫":"gas"};
 function radicalGroup(zh){
   if(!zh || /^[A-Za-z]+$/.test(zh)) return "none";
   const cp = zh.codePointAt(0);
@@ -2335,6 +2351,7 @@ function radicalGroup(zh){
   if(cp>=0x6C34 && cp<=0x706A) return "water";
   if(cp>=0x77F3 && cp<=0x7939) return "stone";
   if(cp>=0x91D1 && cp<=0x9576) return "metal";
+  if(NEW_RADICAL[zh]) return NEW_RADICAL[zh];
   return "other";
 }
 const RADICAL_INFO = {
@@ -2342,7 +2359,7 @@ const RADICAL_INFO = {
   gas:{label:"气字頭", color:"var(--snow)", text:"var(--ink)", desc:"常溫是氣體"},
   stone:{label:"石字旁", color:"var(--gold)", text:"#2a1c00", desc:"常溫是固態的非金屬（含類金屬）"},
   water:{label:"水／氵", color:"var(--danger)", text:"var(--snow)", desc:"常溫是液體"},
-  none:{label:"無常用中文名", color:"transparent", text:"var(--sub)", desc:"近年才命名的人工合成元素"},
+  none:{label:"無中文名", color:"transparent", text:"var(--sub)", desc:""},
   other:{label:"其他", color:"var(--panel2)", text:"var(--snow)", desc:""}
 };
 function tempState(sym, t){
@@ -2428,7 +2445,7 @@ function radicalInquiry(){
   return [
     ["常溫下是液體的元素只有兩個，從部首把它們找出來！", `${namesOf(byGroup("water"))}。名字裡的「水」和「氵」就是提示。`],
     ["有一個金屬的名字沒有金字旁，是哪一個？", `${namesOf(oddMetals)}！它常溫是液體（俗稱「水銀」），所以名字用了「水」。`],
-    ["石字旁的元素都擠在週期表的哪一區？", `右上方：${namesOf(byGroup("stone"))}。金屬和非金屬之間有一條像樓梯的分界線，石字旁的元素都在樓梯右上方。`],
+    ["石字旁的元素都擠在週期表的哪一區？", `右邊：${namesOf(byGroup("stone"))}。金屬和非金屬之間有一條像樓梯的分界線，石字旁的元素都在樓梯右側。`],
     [`气字頭的元素有幾個？`, `${byGroup("gas").length} 個：${namesOf(byGroup("gas"))}。大多排在最右邊一整排（鈍氣）。`],
     ["類金屬介於金屬和非金屬之間，它們的名字用哪個部首？", `兩派都有！用石字旁的：${namesOf(withName.filter(e=>e.cat==="類金屬" && radicalGroup(e.zh)==="stone"))}；用金字旁的：${namesOf(withName.filter(e=>e.cat==="類金屬" && radicalGroup(e.zh)==="metal"))}。所以部首是很好的線索，但不是百分之百的規則。`]
   ];
@@ -2465,7 +2482,7 @@ function renderDecoderPanel(){
   panel.style.display = inquiry.style.display = "block";
   if(ovMode==="radical"){
     panel.innerHTML = `中文的元素名字藏著密碼！看<b>部首</b>就能猜出它在常溫（約 25°C）下的樣子：
-      <b>金</b>字旁大多是金屬、<b>气</b>字頭是氣體、<b>石</b>字旁是固態的非金屬、有<b>水</b>的是液體。格子裡現在顯示中文名，找找看有沒有例外？看完週期表，下面有探究任務。`;
+      <b>金</b>字旁大多是金屬、<b>气</b>字頭是氣體、<b>石</b>字旁是固態的非金屬、有<b>水</b>的是液體。格子裡現在顯示中文名，找找看有沒有例外？104～118 號是極不穩定的人工合成元素，名字也有部首，但常溫狀態還沒有實測資料。看完週期表，下面有探究任務。`;
     inquiry.innerHTML = inquiryHtml(radicalInquiry());
     return;
   }
@@ -2504,7 +2521,7 @@ function decoderInfoHtml(e){
   const lines = [];
   if(e.zh!==e.sym){
     const g = radicalGroup(e.zh);
-    const exception = e.sym==="Hg" ? "它是金屬卻用「水」，因為常溫是液體（水銀）"
+    const exception = e.cat==="人工合成" ? "人工合成元素，常溫狀態還沒有實測資料" : e.sym==="Hg" ? "它是金屬卻用「水」，因為常溫是液體（水銀）"
       : (g==="metal" && !METAL_CATS.has(e.cat)) ? `它其實是${e.cat}，卻用了金字旁（部首規則的例外）` : "";
     lines.push(`🔤 部首：${RADICAL_INFO[g].label}→${exception || RADICAL_INFO[g].desc}`);
   }
@@ -2722,9 +2739,10 @@ function renderBalance(){
   document.getElementById("btnBalHint").addEventListener("click", balanceHint);
   document.getElementById("btnBalShow").addEventListener("click", ()=>{
     balCur.revealed = true;
+    balCur.shown = true;
     if(!state.balanceSolved[p.id]){ state.balanceRevealed[p.id] = true; saveState(); }
     balCur.coefs = p.ans.slice();
-    balCur.msg = `<div class="lab-note">👀 答案是 ${p.ans.join("、")}。看過答案這題就不給結晶了，換一題自己挑戰吧！</div>`;
+    balCur.msg = `<div class="lab-note">👀 答案是 ${p.ans.join("、")}。看過答案這題就不給結晶了；回題目列表重新做一次，自己配平仍會記入進度。</div>`;
     renderBalance();
   });
   document.getElementById("btnBalBack").addEventListener("click", ()=>{ balCur = null; renderBalanceList(); });
@@ -2742,9 +2760,17 @@ function checkBalance(){
     balCur.msg = `<div class="lab-note">平衡了！但所有係數都能被 ${g} 整除，化學式要用<b>最簡單的整數比</b>，再約分看看。</div>`;
     renderBalance(); return;
   }
+  if(balCur.shown && !state.balanceSolved[p.id]){
+    balCur.msg = `<div class="lab-note">這是剛剛看到的答案。回題目列表重新做一次，自己配平就會記入進度。</div>`;
+    renderBalance(); return;
+  }
   balCur.solved = true;
   let msg = `<div class="lab-note">🎉 配平成功！左右兩邊每種原子都一樣多。`;
-  if(!balCur.revealed && !state.balanceSolved[p.id]){
+  if(balCur.revealed && !state.balanceSolved[p.id]){
+    state.balanceSolved[p.id] = true;
+    saveState();
+    msg += `已記入配平進度（用過答案或答案提示，不給結晶）。`;
+  } else if(!state.balanceSolved[p.id]){
     state.balanceSolved[p.id] = true;
     state.crystals = (state.crystals||0) + 1;
     saveState();

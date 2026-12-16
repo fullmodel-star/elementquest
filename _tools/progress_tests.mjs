@@ -221,8 +221,8 @@ try {
   o = await openApp(p3);
   live = await p3.evaluate(() => state);
   ok('3c.1 欄位型別損壞：能開、無例外', o.ready && o.newErrors.length === 0, 1, o);
-  ok('3c.2 消毒結果：熟練度夾到 0–5、結晶字串轉數字、不存在的王國清掉、線索只留字串、陣列/ null 改成空物件', live.mastery.H === 5 && live.mastery.O === 0 && live.mastery.C === 0 && live.crystals === 7 && live.lastZone === null &&
-    eq(live.recipeClues, { 'H₂O': [], 'CO₂': ['C'] }) && eq(live.crafted, {}) && eq(live.inventory, {}) && eq(live.errorType.H, { symbol: 0, category: 0, equation: 0 }) && live.known.H === true, 9, live);
+  ok('3c.2 消毒結果：熟練度夾到 0–5、結晶字串轉數字、不存在的王國清掉、線索只留字串、陣列/ null 改成空物件、已收服的補進庫存', live.mastery.H === 5 && live.mastery.O === 0 && live.mastery.C === 0 && live.crystals === 7 && live.lastZone === null &&
+    eq(live.recipeClues, { 'H₂O': [], 'CO₂': ['C'] }) && eq(live.crafted, {}) && eq(live.inventory, { H: true }) && eq(live.errorType.H, { symbol: 0, category: 0, equation: 0 }) && live.known.H === true, 9, live);
 
   // 3d JSON 損壞＋沒有 v1
   await seed(p3, { [KEY]: '{"known":{"H":tr' });

@@ -413,7 +413,7 @@ const labStats = {};
   const full = Object.fromEntries(L.FULL_ELEMENTS.map(e => [e.sym, e]));
 
   // 部首：獨立字表
-  const GAS = '氫氦氮氧氟氖氯氬氪氙氡', WATER = '溴汞', STONE = '硼碳矽磷硫砷硒碲碘砈';
+  const GAS = '氫氦氮氧氟氖氯氬氪氙氡鿫', WATER = '溴汞', STONE = '硼碳矽磷硫砷硒碲碘砈鿬';
   let radicalChecked = 0;
   L.FULL_ELEMENTS.forEach(e => {
     if (e.zh === e.sym) { if (L.radicalGroup(e.zh) !== 'none') labErrors.push(`${e.sym} 沒有中文名卻被判成 ${L.radicalGroup(e.zh)}`); return; }
@@ -423,9 +423,13 @@ const labStats = {};
     const isMetal = L.METAL_CATS.has(e.cat);
     if (isMetal && expect !== 'metal' && e.sym !== 'Hg') labErrors.push(`探究任務說「只有汞是沒有金字旁的金屬」，但 ${e.zh} 也是`);
     // 類金屬命名兩派並存：鍺銻釙用金字旁（App 內有探究任務說明），其餘非金屬不應有金字旁
-    if (!isMetal && expect === 'metal' && !['Ge', 'Sb', 'Po'].includes(e.sym)) labErrors.push(`${e.zh}(${e.sym}) 有金字旁卻不是金屬分類，App 說明沒有涵蓋這個例外`);
+    if (!isMetal && expect === 'metal' && e.cat !== '人工合成' && !['Ge', 'Sb', 'Po'].includes(e.sym)) labErrors.push(`${e.zh}(${e.sym}) 有金字旁卻不是金屬分類，App 說明沒有涵蓋這個例外`);
   });
   labStats.radical = radicalChecked;
+  if (radicalChecked !== 118) labErrors.push(`應有 118 個中文名，實際 ${radicalChecked}`);
+  // 104～118 號：國家教育研究院「化學名詞-化學元素」開放資料（2026-12-16 核對；造字欄以【金波】等部件表示）
+  const NAER = 'Rf鑪 Db𨧀 Sg𨭎 Bh𨨏 Hs𨭆 Mt䥑 Ds鐽 Rg錀 Cn鎶 Nh鉨 Fl鈇 Mc鏌 Lv鉝 Ts鿬 Og鿫';
+  NAER.split(' ').forEach(x => { const s = x.slice(0, 2); if (!full[s] || full[s].zh !== x.slice(2)) labErrors.push(`${s} 中文名應為 ${x.slice(2)}`); });
 
   // 物態：獨立判斷
   const C = (sym, t) => {

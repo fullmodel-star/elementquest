@@ -10,7 +10,7 @@ const root={style:{setProperty(){}},addEventListener(_,fn){this.click=fn},queryS
 const context={RECIPES:[],Date:Clock,document:{getElementById:()=>root},state,
   isPlainObject:x=>!!x&&typeof x==='object',saveState(){saves++},updateHeaderStats(){},
   switchTab(){},bumpErrorType(){},MASTERY_MAX:5,TRIPLE_MASTERY:2,
-  makeCategoryQuestion:()=>({answer:'metal',opts:['metal','other'],explain:'metal'})};
+  categoryAlsoFits:(a,b)=>a===b,makeCategoryQuestion:()=>({answer:'metal',opts:['metal','other'],explain:'metal'})};
 const source=read('adventure-data.js')+`
 const ELEMENTS=Object.keys(ADVENTURE_CONTENT.applications).map(sym=>({sym,zh:'name'+sym}));
 const ZONES=ADVENTURE_CONTENT.chapters.map(c=>({key:c.zone}));\n`+
@@ -22,6 +22,9 @@ function answer(ok=true){
   click('answer:'+q.opts.findIndex(o=>(o===q.answer)===ok));
 }
 boot();
+// 只打開夥伴介紹＝相遇，不算收服；答對才同時記收服與庫存。
+click('learn:0');click('map');
+assert.equal(state.known.Fe,undefined);assert.equal(context.inspect().rank('Fe'),1);
 click('learn:0');click('lesson-start');answer(false);click('map');
 assert.match(root.innerHTML,/今日待解 1/);
 for(const d of [1,2,4,8]){
@@ -212,3 +215,35 @@ click('map');click('boss');click('action:observe');answer();
 assert.equal(a.attempts.at(-1).help,true);
 click('retreat');click('report');assert.match(root.innerHTML,/48 \/ 99/);
 console.log('PASS 18 scenarios, 54 distractor notes, targeted retry, rolling report and hint exclusion');
+
+// 試煉塔「哪張元素卡屬於某分類」：用正式的元素資料窮舉，四張卡只能有一張說得通。
+// 判斷規則在這裡另寫一份：鹵素、鈍氣也是非金屬；各種金屬都是金屬；類金屬歸屬有爭議，不可和金屬／非金屬並列。
+{
+  const html=read('index.html');
+  const cut=(from,to)=>{const i=html.indexOf(from),j=html.indexOf(to,i);assert.ok(i>=0&&j>i,from);return html.slice(i,j);};
+  const real={...context,state:{crafted:{},known:{},inventory:{},mastery:{},crystals:0,
+    adventure:{boss:true,certificates:Object.fromEntries([...seen].map(s=>[s,{symbol:true,category:true}]))}}};
+  real.globalThis=real;
+  runInNewContext(cut('const ELEMENTS = [','const CAT_COLOR')+cut('const CATEGORY_CONFUSABLE','function makeCategoryQuestion')+
+    read('adventure-data.js')+'\nconst ZONES=ADVENTURE_CONTENT.chapters.map(c=>({key:c.zone}));\n'+
+    read('adventure.js').replace('const previousSwitch=','globalThis.tower={towerQuestion,ELEMENTS};const previousSwitch='),real);
+  const {towerQuestion,ELEMENTS}=real.tower;
+  const metals=['金屬','過渡金屬','放射性金屬','鹼金屬','鹼土金屬','鑭系'];
+  const fits=(cat,label)=>cat===label||
+    (['金屬','過渡金屬','放射性金屬'].includes(label)&&metals.includes(cat))||
+    (label==='非金屬'&&['鹵素','鈍氣','類金屬'].includes(cat))||
+    (label==='金屬'&&cat==='類金屬')||(label==='類金屬'&&['金屬','非金屬'].includes(cat));
+  let checked=0;const labels=new Set();
+  for(let round=0;round<60;round++)for(let f=41;f<=100;f++)for(let k=0;k<8;k++){
+    const q=towerQuestion(f,k),m=q.text.match(/哪張元素卡屬於「(.+)」/);
+    if(!m)continue;
+    const cards=q.opts.map(o=>ELEMENTS.find(e=>e.zh+' '+e.sym===o));
+    const ok=cards.filter(e=>fits(e.cat,m[1]));
+    assert.equal(cards.length,4);
+    assert.equal(ok.length,1,q.text+' '+q.opts.join('、'));
+    assert.equal(ok[0].zh+' '+ok[0].sym,q.answer);
+    checked++;labels.add(m[1]);
+  }
+  assert.ok(checked>1000&&labels.size>=8,'tower category sample '+checked+'/'+labels.size);
+  console.log('PASS tower category cards have exactly one valid answer: '+checked+' questions, '+labels.size+' categories');
+}

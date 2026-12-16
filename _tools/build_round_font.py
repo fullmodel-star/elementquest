@@ -29,7 +29,7 @@ NAME_FIELDS = {1, 3, 4, 6, 16, 17, 18, 20, 21, 22}
 
 def wanted(ch: str) -> bool:
     cp = ord(ch)
-    return (0x3000 <= cp <= 0x303F or 0x3400 <= cp <= 0x9FFF or 0xFF00 <= cp <= 0xFFEF
+    return (0x3000 <= cp <= 0x303F or 0x3400 <= cp <= 0x9FFF or 0x20000 <= cp <= 0x2FFFF or 0xFF00 <= cp <= 0xFFEF
             or 0x2010 <= cp <= 0x2027 or 0x2080 <= cp <= 0x2089 or 0x00B0 <= cp <= 0x00B9
             or ch in "·×→←↑↓…｜−")
 

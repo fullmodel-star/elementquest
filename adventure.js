@@ -156,7 +156,7 @@
   const ranks=['未相遇','相遇','契約','精通','覺醒','傳說'];
   function rank(sym){
     const a=cert(sym);
-    if(!a.symbol)return state.known[sym]?1:0;
+    if(!a.symbol)return a.met||state.known[sym]?1:0;
     if(!a.category)return 2;
     if(!a.application)return 3;
     return a.legend===true?5:4;
@@ -393,7 +393,7 @@
     const mode=rotation?rotation[(f+k)%rotation.length]:band;
     if(mode===4){
       const e=el(m.sym);
-      const other=shuffle(ELEMENTS.filter(x=>x.cat!==e.cat)).slice(0,3);
+      const other=shuffle(ELEMENTS.filter(x=>!categoryAlsoFits(x.cat,e.cat))).slice(0,3);
       if(e.cat&&other.length===3)return {sym:m.sym,type:'category',
         text:'依遊戲週期表，哪張元素卡屬於「'+e.cat+'」？',
         opts:shuffle([e,...other].map(x=>x.zh+' '+x.sym)),answer:e.zh+' '+e.sym,
@@ -630,7 +630,7 @@
   function learn(i){
     if(members()[i]){
       const sym=members()[i].sym;
-      state.known[sym]=true;
+      cert(sym).met=true; // 只看介紹＝相遇；答對（certify）才算收服並進庫存
       if(rank(sym)===4&&!Number.isInteger(cert(sym).awakeDay))cert(sym).awakeDay=today();
       save();
     }
